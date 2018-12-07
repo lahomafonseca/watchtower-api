@@ -17,18 +17,18 @@ package net.consensys.beaconchain.vrc;
 // the validator info that the beacon chain needs.
 public class ValidatorRegisteredEvent {
 
-    private String name;
+    private String info;
 
     public ValidatorRegisteredEvent(){
 
     }
 
-    public String getName() {
-        return name;
+    public String getInfo() {
+        return this.info;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setInfo(String info) {
+        this.info = info;
     }
 
 }
