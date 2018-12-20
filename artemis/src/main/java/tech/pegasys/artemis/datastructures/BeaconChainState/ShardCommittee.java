@@ -21,8 +21,10 @@ public class ShardCommittee {
   public int[] committee;
   private UInt64 total_validator_count;
 
-  public ShardCommittee() {
-
+  public ShardCommittee(UInt64 shard, int[] committee, UInt64 total_validator_count) {
+    this.shard = shard;
+    this.committee = committee;
+    this.total_validator_count = total_validator_count;
   }
 
 }
