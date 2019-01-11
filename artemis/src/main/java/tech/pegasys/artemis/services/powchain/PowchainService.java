@@ -13,24 +13,22 @@
 
 package tech.pegasys.artemis.services.powchain;
 
-import com.google.common.eventbus.AsyncEventBus;
 import com.google.common.eventbus.EventBus;
-import java.util.concurrent.Executors;
 import tech.pegasys.artemis.pow.ValidatorRegistrationClient;
 import tech.pegasys.artemis.services.ServiceInterface;
 
 public class PowchainService implements ServiceInterface {
 
-  private final EventBus eventBus;
+  private EventBus eventBus;
   private final ValidatorRegistrationClient vrc;
 
   public PowchainService() {
-    this.eventBus = new AsyncEventBus(Executors.newCachedThreadPool());
     this.vrc = new ValidatorRegistrationClient(eventBus);
   }
 
   @Override
-  public void init() {
+  public void init(EventBus eventBus) {
+    this.eventBus = eventBus;
     this.eventBus.register(this);
   }
 

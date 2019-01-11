@@ -13,8 +13,10 @@
 
 package tech.pegasys.artemis.services;
 
+import com.google.common.eventbus.EventBus;
+
 public interface ServiceInterface extends Runnable {
-  void init();
+  void init(EventBus eventBus);
 
   @Override
   void run();
