@@ -13,13 +13,15 @@
 
 package tech.pegasys.artemis.state.util;
 
+import net.consensys.cava.bytes.Bytes;
 import net.consensys.cava.bytes.Bytes32;
+import net.consensys.cava.ssz.SSZ;
 
 public final class TreeHashUtil {
 
   private TreeHashUtil() {}
 
-  public static Bytes32 hash_tree_root(Object value) {
-    return Bytes32.ZERO;
+  public static Bytes32 hash_tree_root(Bytes value) {
+    return SSZ.hashTreeRoot(value);
   }
 }
