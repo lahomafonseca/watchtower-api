@@ -44,19 +44,31 @@ public class CSVProvider extends FileProvider<CSVProvider> {
   @Override
   public String toString() {
     return " '"
-        + record.getTime()
+        + record.getIndex()
         + "'"
         + ", '"
         + record.getSlot()
         + "'"
         + ", '"
-        + record.getBlockRoot().toHexString()
+        + record.getEpoch()
         + "'"
         + ", '"
-        + record.getStateRoot().toHexString()
+        + record.getHeadBlockRoot()
         + "'"
         + ", '"
-        + record.getParentBlockRoot().toHexString()
+        + record.getHeadStateRoot()
+        + "'"
+        + ", '"
+        + record.getParentHeadBlockRoot()
+        + "'"
+        + ", '"
+        + record.getNumValidators()
+        + "'"
+        + ", '"
+        + record.getJustifiedBlockRoot()
+        + "'"
+        + ", '"
+        + record.getJustifiedStateRoot()
         + "'";
   }
 }
