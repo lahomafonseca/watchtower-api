@@ -13,9 +13,25 @@
 
 package tech.pegasys.artemis.util.time;
 
+@SuppressWarnings({"rawtypes"})
 public interface Timer {
+
+  String QUARTZ_TIMER_NAME = "QuartzTimer";
+
+  String JAVA_TIMER_NAME = "JavaTimer";
 
   void start();
 
   void stop();
+
+  static Class getTimerType(String className) {
+    switch (className) {
+      case Timer.QUARTZ_TIMER_NAME:
+        return QuartzTimer.class;
+      case Timer.JAVA_TIMER_NAME:
+        return JavaTimer.class;
+      default:
+        return QuartzTimer.class;
+    }
+  }
 }
