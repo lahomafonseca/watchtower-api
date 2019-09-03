@@ -13,6 +13,8 @@
 
 package tech.pegasys.artemis.reference.phase0.operations;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static tech.pegasys.artemis.statetransition.util.BlockProcessorUtil.process_attester_slashings;
 
@@ -35,24 +37,61 @@ import tech.pegasys.artemis.statetransition.util.BlockProcessingException;
 @ExtendWith(BouncyCastleExtension.class)
 public class attester_slashing extends TestSuite {
 
-  @ParameterizedTest(name = "{index}. process AttesterSlashing attesterSlashing={0} -> pre={1}")
-  @MethodSource("processAttestationSlashingSetup")
-  void processAttesterSlashing(AttesterSlashing attesterSlashing, BeaconState pre)
+  @ParameterizedTest(name = "{index}. minimal process attester slashing: {4}")
+  @MethodSource("mainnetAttesterSlashingSetup")
+  void mainnetProcessAttesterSlashing(
+      AttesterSlashing attester_slashing,
+      BeaconState pre,
+      BeaconState post,
+      Boolean succesTest,
+      String testName)
       throws Exception {
+    List<AttesterSlashing> attester_slashings = new ArrayList<>();
+    attester_slashings.add(attester_slashing);
+    if (succesTest) {
+      assertDoesNotThrow(() -> process_attester_slashings(pre, attester_slashings));
+      assertEquals(pre, post);
+    } else {
+      assertThrows(
+          BlockProcessingException.class,
+          () -> process_attester_slashings(pre, attester_slashings));
+    }
+  }
 
-    List<AttesterSlashing> attesterSlashings = new ArrayList<AttesterSlashing>();
-    attesterSlashings.add(attesterSlashing);
-    assertThrows(
-        BlockProcessingException.class,
-        () -> {
-          process_attester_slashings(pre, attesterSlashings);
-        });
+  @ParameterizedTest(name = "{index}. minimal process attester slashing: {4}")
+  @MethodSource("minimalAttesterSlashingSetup")
+  void minimalProcessAttesterSlashing(
+      AttesterSlashing attester_slashing,
+      BeaconState pre,
+      BeaconState post,
+      Boolean succesTest,
+      String testName)
+      throws Exception {
+    List<AttesterSlashing> attester_slashings = new ArrayList<>();
+    attester_slashings.add(attester_slashing);
+    if (succesTest) {
+      assertDoesNotThrow(() -> process_attester_slashings(pre, attester_slashings));
+      assertEquals(pre, post);
+    } else {
+      assertThrows(
+          BlockProcessingException.class,
+          () -> process_attester_slashings(pre, attester_slashings));
+    }
   }
 
   @MustBeClosed
-  static Stream<Arguments> processAttestationSlashingSetup() throws Exception {
-    Path configPath = Paths.get("mainnet", "phase0");
-    Path path = Paths.get("mainnet", "phase0", "operations", "attester_slashing", "pyspec_tests");
-    return attestationSlashingSetup(path, configPath);
+  static Stream<Arguments> attester_slashingSetup(String config) throws Exception {
+    Path path = Paths.get(config, "phase0", "operations", "attester_slashing", "pyspec_tests");
+    return operationSetup(path, Paths.get(config), "attester_slashing.ssz", AttesterSlashing.class);
+  }
+
+  @MustBeClosed
+  static Stream<Arguments> minimalAttesterSlashingSetup() throws Exception {
+    return attester_slashingSetup("minimal");
+  }
+
+  @MustBeClosed
+  static Stream<Arguments> mainnetAttesterSlashingSetup() throws Exception {
+    return attester_slashingSetup("mainnet");
   }
 }
