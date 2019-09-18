@@ -11,12 +11,11 @@
  * specific language governing permissions and limitations under the License.
  */
 
-package tech.pegasys.artemis.networking.p2p.hobbits.rpc;
+package tech.pegasys.artemis.networking.p2p.jvmlibp2p.rpc;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.tuweni.bytes.Bytes;
@@ -25,26 +24,10 @@ import tech.pegasys.artemis.util.alogger.ALogger;
 /** Representation of a RPC message that was received from a remote peer. */
 public final class RPCMessage {
   private static final ALogger STDOUT = new ALogger("stdout");
-  private final int method;
-  private final BigInteger id;
   private final JsonNode body;
-  private final int length;
 
-  public RPCMessage(int method, BigInteger id, JsonNode body, int length) {
-    this.method = method;
-    this.id = id;
+  public RPCMessage(JsonNode body) {
     this.body = body;
-    this.length = length;
-  }
-
-  /** @return the method used by the RPC call. */
-  public int method() {
-    return method;
-  }
-
-  /** @return the request identifier */
-  public BigInteger id() {
-    return id;
   }
 
   /**
@@ -112,11 +95,6 @@ public final class RPCMessage {
       throw new UncheckedIOException(e);
     }
     return newList;
-  }
-
-  /** @return the length of the message in bytes */
-  public int length() {
-    return length;
   }
 
   public JsonNode getBody() {

@@ -11,7 +11,7 @@
  * specific language governing permissions and limitations under the License.
  */
 
-package tech.pegasys.artemis.networking.p2p.mothra.rpc;
+package tech.pegasys.artemis.networking.p2p.jvmlibp2p.rpc;
 
 /** Enumeration of supported RPC operations. */
 public enum RPCMethod {
