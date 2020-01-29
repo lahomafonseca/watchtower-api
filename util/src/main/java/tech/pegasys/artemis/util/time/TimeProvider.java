@@ -14,11 +14,14 @@
 package tech.pegasys.artemis.util.time;
 
 import com.google.common.primitives.UnsignedLong;
-import java.time.Instant;
 
-public class TimeProvider {
+public interface TimeProvider {
 
-  public UnsignedLong getTimeInSeconds() {
-    return UnsignedLong.valueOf(Instant.now().getEpochSecond());
+  UnsignedLong MILLIS_PER_SECOND = UnsignedLong.valueOf(1000);
+
+  UnsignedLong getTimeInMillis();
+
+  default UnsignedLong getTimeInSeconds() {
+    return getTimeInMillis().dividedBy(MILLIS_PER_SECOND);
   }
 }
