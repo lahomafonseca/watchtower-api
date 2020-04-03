@@ -11,7 +11,7 @@
  * specific language governing permissions and limitations under the License.
  */
 
-package tech.pegasys.artemis.datastructures.util.cache;
+package tech.pegasys.artemis.util.backing.cache;
 
 import java.util.Optional;
 import java.util.function.Function;
@@ -40,6 +40,20 @@ public interface Cache<K, V> {
 
   /** Creates independent copy of this Cache instance */
   Cache<K, V> copy();
+
+  /** Creates independent copy of this Cache instance while possibly clearing this cache content */
+  default Cache<K, V> transfer() {
+    return copy();
+  }
+
+  /** Removes cache entry */
+  void invalidate(K key);
+
+  /** Replace cached entry with a new value * */
+  default void invalidateWithNewValue(K key, V newValue) {
+    invalidate(key);
+    get(key, k -> newValue);
+  }
 
   /** Clears all cached values */
   void clear();

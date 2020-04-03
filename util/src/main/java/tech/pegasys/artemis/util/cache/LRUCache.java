@@ -11,7 +11,7 @@
  * specific language governing permissions and limitations under the License.
  */
 
-package tech.pegasys.artemis.datastructures.util.cache;
+package tech.pegasys.artemis.util.cache;
 
 import java.util.Collections;
 import java.util.Map;
@@ -82,6 +82,11 @@ public class LRUCache<K, V> implements Cache<K, V> {
   @Override
   public Optional<V> getCached(K key) {
     return Optional.ofNullable(cacheData.get(key));
+  }
+
+  @Override
+  public void invalidate(K key) {
+    cacheData.remove(key);
   }
 
   @Override

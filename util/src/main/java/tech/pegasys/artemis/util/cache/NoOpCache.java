@@ -11,7 +11,7 @@
  * specific language governing permissions and limitations under the License.
  */
 
-package tech.pegasys.artemis.datastructures.util.cache;
+package tech.pegasys.artemis.util.cache;
 
 import java.util.Optional;
 import java.util.function.Function;
@@ -56,6 +56,9 @@ public class NoOpCache<K, V> implements Cache<K, V> {
   public Cache<K, V> copy() {
     return this;
   }
+
+  @Override
+  public void invalidate(K key) {}
 
   @Override
   public void clear() {}
