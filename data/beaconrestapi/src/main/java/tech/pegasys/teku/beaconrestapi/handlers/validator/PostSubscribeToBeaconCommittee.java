@@ -31,7 +31,6 @@ import io.javalin.plugin.openapi.annotations.OpenApiRequestBody;
 import io.javalin.plugin.openapi.annotations.OpenApiResponse;
 import tech.pegasys.teku.api.ValidatorDataProvider;
 import tech.pegasys.teku.api.request.SubscribeToBeaconCommitteeRequest;
-import tech.pegasys.teku.api.schema.SignedAggregateAndProof;
 import tech.pegasys.teku.beaconrestapi.schema.BadRequest;
 import tech.pegasys.teku.provider.JsonProvider;
 
@@ -54,7 +53,8 @@ public class PostSubscribeToBeaconCommittee implements Handler {
       summary = "Subscribe beacon node to committee attestation subnet.",
       tags = {TAG_VALIDATOR},
       requestBody =
-          @OpenApiRequestBody(content = {@OpenApiContent(from = SignedAggregateAndProof.class)}),
+          @OpenApiRequestBody(
+              content = {@OpenApiContent(from = SubscribeToBeaconCommitteeRequest.class)}),
       description =
           "After Beacon node receives this request it has to:\n"
               + "- add subnet to ENR\n"
