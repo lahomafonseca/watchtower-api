@@ -13,16 +13,24 @@
 
 package tech.pegasys.teku.services.beaconchain;
 
+import tech.pegasys.teku.validator.api.ValidatorConfig;
 import tech.pegasys.teku.weaksubjectivity.config.WeakSubjectivityConfig;
 
 public class BeaconChainConfiguration {
   private final WeakSubjectivityConfig weakSubjectivityConfig;
+  private final ValidatorConfig validatorConfig;
 
-  public BeaconChainConfiguration(WeakSubjectivityConfig weakSubjectivityConfig) {
+  public BeaconChainConfiguration(
+      final WeakSubjectivityConfig weakSubjectivityConfig, final ValidatorConfig validatorConfig) {
     this.weakSubjectivityConfig = weakSubjectivityConfig;
+    this.validatorConfig = validatorConfig;
   }
 
   public WeakSubjectivityConfig weakSubjectivity() {
     return weakSubjectivityConfig;
+  }
+
+  public ValidatorConfig validatorConfig() {
+    return validatorConfig;
   }
 }
