@@ -60,12 +60,14 @@ public class PostBlock implements Handler {
       path = ROUTE,
       method = HttpMethod.POST,
       summary = "Submit a signed transaction to be imported.",
+      deprecated = true,
       tags = {TAG_VALIDATOR},
       requestBody =
           @OpenApiRequestBody(content = {@OpenApiContent(from = SignedBeaconBlock.class)}),
       description =
           "Submit a signed beacon block to the beacon node to be imported."
-              + " The beacon node performs the required validation.",
+              + " The beacon node performs the required validation.\n\n"
+              + "Deprecated - use `/eth/v1/beacon/blocks` instead",
       responses = {
         @OpenApiResponse(
             status = RES_OK,
