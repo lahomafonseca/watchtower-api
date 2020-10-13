@@ -81,6 +81,7 @@ public class GetAttesterDuties extends AbstractHandler implements Handler {
   @OpenApi(
       path = ROUTE,
       method = HttpMethod.GET,
+      deprecated = true,
       summary = "Get attester duties",
       tags = {TAG_V1_VALIDATOR, TAG_VALIDATOR_REQUIRED},
       description =
@@ -89,7 +90,8 @@ public class GetAttesterDuties extends AbstractHandler implements Handler {
               + "Duties should only need to be checked once per epoch, however a "
               + "chain reorganization (of > MIN_SEED_LOOKAHEAD epochs) could occur, "
               + "resulting in a change of duties. For full safety, "
-              + "you should monitor chain reorganizations events.",
+              + "you should monitor chain reorganizations events.\n\n"
+              + "DEPRECATED, use POST endpoint, as it is able to cater for larger request sizes.",
       queryParams = {
         @OpenApiParam(
             name = INDEX,
