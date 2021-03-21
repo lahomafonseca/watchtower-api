@@ -13,4 +13,18 @@
 
 package tech.pegasys.teku.spec.logic.common.helpers;
 
-public class MiscHelpers {}
+import tech.pegasys.teku.infrastructure.unsigned.UInt64;
+import tech.pegasys.teku.spec.config.SpecConfig;
+
+public class MiscHelpers {
+  protected final SpecConfig specConfig;
+
+  public MiscHelpers(final SpecConfig specConfig) {
+    this.specConfig = specConfig;
+  }
+
+  public UInt64 computeEpochAtSlot(UInt64 slot) {
+    // TODO this should take into account hard forks
+    return slot.dividedBy(specConfig.getSlotsPerEpoch());
+  }
+}
