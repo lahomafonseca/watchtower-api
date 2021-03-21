@@ -32,8 +32,6 @@ import tech.pegasys.teku.ssz.primitive.SszBytes32;
 import tech.pegasys.teku.ssz.schema.SszListSchema;
 import tech.pegasys.teku.ssz.schema.SszPrimitiveSchemas;
 import tech.pegasys.teku.ssz.tree.TreeNode;
-import tech.pegasys.teku.util.config.Constants;
-import tech.pegasys.teku.util.config.SpecDependent;
 
 public class BeaconBlockBodySchemaPhase0
     extends ContainerSchema8<
@@ -47,12 +45,6 @@ public class BeaconBlockBodySchemaPhase0
         SszList<Deposit>,
         SszList<SignedVoluntaryExit>>
     implements BeaconBlockBodySchema<BeaconBlockBodyPhase0> {
-
-  // TODO(#3648) - remove this field (version schemas that depend on this field through
-  // SchemaDefinitions)
-  @Deprecated
-  public static final SpecDependent<BeaconBlockBodySchemaPhase0> SSZ_SCHEMA =
-      SpecDependent.of(BeaconBlockBodySchemaPhase0::create);
 
   private BeaconBlockBodySchemaPhase0(
       NamedSchema<SszSignature> randaoRevealSchema,
@@ -82,16 +74,6 @@ public class BeaconBlockBodySchemaPhase0
         specConfig.getMaxAttestations(),
         specConfig.getMaxDeposits(),
         specConfig.getMaxVoluntaryExits());
-  }
-
-  @Deprecated
-  public static BeaconBlockBodySchemaPhase0 create() {
-    return create(
-        Constants.MAX_PROPOSER_SLASHINGS,
-        Constants.MAX_ATTESTER_SLASHINGS,
-        Constants.MAX_ATTESTATIONS,
-        Constants.MAX_DEPOSITS,
-        Constants.MAX_VOLUNTARY_EXITS);
   }
 
   private static BeaconBlockBodySchemaPhase0 create(
