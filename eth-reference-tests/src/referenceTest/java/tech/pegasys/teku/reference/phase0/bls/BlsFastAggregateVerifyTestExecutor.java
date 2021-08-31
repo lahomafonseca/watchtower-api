@@ -34,7 +34,9 @@ public class BlsFastAggregateVerifyTestExecutor extends BlsTestExecutor {
     final Bytes message = data.input.getMessage();
     final BLSSignature signature = data.input.getSignature();
     final boolean expectedResult = data.getOutput();
-    assertThat(BLS.fastAggregateVerify(publicKeys, message, signature)).isEqualTo(expectedResult);
+    assertThat(BLS.fastAggregateVerify(publicKeys, message, signature))
+        .describedAs("Public keys %s message %s signature %s", publicKeys, message, signature)
+        .isEqualTo(expectedResult);
   }
 
   private static class Data {
