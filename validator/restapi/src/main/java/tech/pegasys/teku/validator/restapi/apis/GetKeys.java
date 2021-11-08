@@ -13,16 +13,13 @@
 
 package tech.pegasys.teku.validator.restapi.apis;
 
-import static tech.pegasys.teku.infrastructure.http.HttpStatusCodes.SC_FORBIDDEN;
 import static tech.pegasys.teku.infrastructure.http.HttpStatusCodes.SC_INTERNAL_SERVER_ERROR;
 import static tech.pegasys.teku.infrastructure.http.HttpStatusCodes.SC_OK;
-import static tech.pegasys.teku.infrastructure.http.HttpStatusCodes.SC_UNAUTHORIZED;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import tech.pegasys.teku.infrastructure.restapi.endpoints.EndpointMetadata;
 import tech.pegasys.teku.infrastructure.restapi.endpoints.RestApiEndpoint;
 import tech.pegasys.teku.infrastructure.restapi.endpoints.RestApiRequest;
-import tech.pegasys.teku.infrastructure.restapi.types.CoreTypes;
 import tech.pegasys.teku.validator.restapi.ValidatorTypes;
 
 public class GetKeys extends RestApiEndpoint {
@@ -33,22 +30,11 @@ public class GetKeys extends RestApiEndpoint {
     super(
         EndpointMetadata.get(ROUTE)
             .operationId("ListKeys")
-            .summary("List Keys.")
+            .summary("List Keys")
             .description(
                 "List all validating pubkeys known to and decrypted by this keymanager binary")
             .response(SC_OK, "Success response", ValidatorTypes.LIST_KEYS_RESPONSE_TYPE)
-            .response(
-                SC_UNAUTHORIZED,
-                "Unauthorized, no token is found",
-                CoreTypes.HTTP_ERROR_RESPONSE_TYPE)
-            .response(
-                SC_FORBIDDEN,
-                "Forbidden, a token is found but is invalid",
-                CoreTypes.HTTP_ERROR_RESPONSE_TYPE)
-            .response(
-                SC_INTERNAL_SERVER_ERROR,
-                "Internal server error",
-                CoreTypes.HTTP_ERROR_RESPONSE_TYPE)
+            .withAuthenticationResponses()
             .build());
   }
 

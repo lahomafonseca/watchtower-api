@@ -1,7 +1,7 @@
 {
   "get": {
     "operationId": "ListKeys",
-    "summary": "List Keys.",
+    "summary": "List Keys",
     "description": "List all validating pubkeys known to and decrypted by this keymanager binary",
     "responses": {
       "200": {
