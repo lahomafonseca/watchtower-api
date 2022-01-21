@@ -22,7 +22,7 @@ import tech.pegasys.teku.spec.datastructures.operations.ProposerSlashing;
 import tech.pegasys.teku.spec.datastructures.state.ForkInfo;
 import tech.pegasys.teku.storage.client.RecentChainData;
 
-public class ProposerSlashingGossipManager extends AbstractGossipManager<ProposerSlashing> {
+public class ProposerSlashingGossipManager extends PublisherEnabledGossipManager<ProposerSlashing> {
 
   public ProposerSlashingGossipManager(
       final RecentChainData recentChainData,
