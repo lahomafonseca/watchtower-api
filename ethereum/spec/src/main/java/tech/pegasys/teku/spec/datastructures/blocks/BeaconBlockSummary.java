@@ -18,20 +18,11 @@ import org.apache.tuweni.bytes.Bytes32;
 import tech.pegasys.teku.infrastructure.unsigned.UInt64;
 
 /** An overarching interface for accessing summary fields (header fields) of a beacon block */
-public interface BeaconBlockSummary {
-
-  UInt64 getSlot();
+public interface BeaconBlockSummary extends MinimalBeaconBlockSummary {
 
   UInt64 getProposerIndex();
 
-  Bytes32 getParentRoot();
-
-  Bytes32 getStateRoot();
-
   Bytes32 getBodyRoot();
-
-  /** @return the hash tree root of the block */
-  Bytes32 getRoot();
 
   default Optional<BeaconBlock> getBeaconBlock() {
     return Optional.empty();
