@@ -16,19 +16,19 @@ package tech.pegasys.teku.infrastructure.json.types;
 import com.fasterxml.jackson.core.JsonGenerator;
 import java.io.IOException;
 import java.util.Collection;
-import java.util.List;
 
-public class SerializableArrayTypeDefinition<T> implements SerializableTypeDefinition<List<T>> {
-  private final SerializableTypeDefinition<T> itemType;
+public class SerializableArrayTypeDefinition<ItemT, CollectionT extends Iterable<ItemT>>
+    implements SerializableTypeDefinition<CollectionT> {
+  private final SerializableTypeDefinition<ItemT> itemType;
 
-  public SerializableArrayTypeDefinition(final SerializableTypeDefinition<T> itemType) {
+  public SerializableArrayTypeDefinition(final SerializableTypeDefinition<ItemT> itemType) {
     this.itemType = itemType;
   }
 
   @Override
-  public void serialize(final List<T> values, final JsonGenerator gen) throws IOException {
+  public void serialize(final CollectionT values, final JsonGenerator gen) throws IOException {
     gen.writeStartArray();
-    for (T value : values) {
+    for (ItemT value : values) {
       itemType.serialize(value, gen);
     }
     gen.writeEndArray();
