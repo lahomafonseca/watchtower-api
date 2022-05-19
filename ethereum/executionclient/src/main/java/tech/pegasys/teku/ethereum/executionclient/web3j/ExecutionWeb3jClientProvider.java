@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Optional;
 import org.web3j.protocol.Web3j;
+import tech.pegasys.teku.ethereum.executionclient.auth.JwtConfig;
 import tech.pegasys.teku.infrastructure.exceptions.InvalidConfigurationException;
 import tech.pegasys.teku.infrastructure.time.TimeProvider;
 
@@ -48,16 +49,17 @@ public interface ExecutionWeb3jClientProvider {
 
   static ExecutionWeb3jClientProvider create(
       final String endpoint,
-      final TimeProvider timeProvider,
       final Duration timeout,
-      final Optional<String> jwtSecretFile,
       final boolean jwtSupported,
-      final Path beaconDataDirectory) {
+      final Optional<String> jwtSecretFile,
+      final Path beaconDataDirectory,
+      final TimeProvider timeProvider) {
     if (endpoint.equals(STUB_ENDPOINT_IDENTIFIER)) {
       return STUB;
     } else {
-      return new DefaultExecutionWeb3jClientProvider(
-          endpoint, timeProvider, timeout, jwtSecretFile, jwtSupported, beaconDataDirectory);
+      final Optional<JwtConfig> jwtConfig =
+          JwtConfig.createIfNeeded(jwtSupported, jwtSecretFile, beaconDataDirectory);
+      return new DefaultExecutionWeb3jClientProvider(endpoint, timeout, jwtConfig, timeProvider);
     }
   }
 

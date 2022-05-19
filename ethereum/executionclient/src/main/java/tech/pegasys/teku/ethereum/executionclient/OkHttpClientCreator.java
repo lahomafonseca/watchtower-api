@@ -17,7 +17,8 @@ import java.time.Duration;
 import java.util.Optional;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
-import okhttp3.logging.HttpLoggingInterceptor.Logger;
+import okhttp3.logging.HttpLoggingInterceptor.Level;
+import org.apache.logging.log4j.Logger;
 import tech.pegasys.teku.ethereum.executionclient.auth.JwtAuthHttpInterceptor;
 import tech.pegasys.teku.ethereum.executionclient.auth.JwtConfig;
 import tech.pegasys.teku.infrastructure.time.TimeProvider;
@@ -25,22 +26,18 @@ import tech.pegasys.teku.infrastructure.time.TimeProvider;
 public class OkHttpClientCreator {
 
   public static OkHttpClient create(
-      final Optional<JwtConfig> jwtConfig,
       final Duration timeout,
-      final Optional<HttpLoggingInterceptor> loggingInterceptor,
+      final Logger logger,
+      final Optional<JwtConfig> jwtConfig,
       final TimeProvider timeProvider) {
-    final OkHttpClient.Builder builder =
-        new OkHttpClient.Builder().readTimeout(timeout).writeTimeout(timeout);
-    loggingInterceptor.ifPresent(builder::addInterceptor);
+    final OkHttpClient.Builder builder = new OkHttpClient.Builder().callTimeout(timeout);
+    if (logger.isTraceEnabled()) {
+      final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(logger::trace);
+      loggingInterceptor.setLevel(Level.BODY);
+      builder.addInterceptor(loggingInterceptor);
+    }
     jwtConfig.ifPresent(
         config -> builder.addInterceptor(new JwtAuthHttpInterceptor(config, timeProvider)));
     return builder.build();
-  }
-
-  public static HttpLoggingInterceptor createLoggingInterceptor(
-      Logger logger, HttpLoggingInterceptor.Level level) {
-    final HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(logger);
-    loggingInterceptor.setLevel(level);
-    return loggingInterceptor;
   }
 }
