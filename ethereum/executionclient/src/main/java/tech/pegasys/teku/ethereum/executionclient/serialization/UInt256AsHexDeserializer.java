@@ -13,8 +13,6 @@
 
 package tech.pegasys.teku.ethereum.executionclient.serialization;
 
-import static com.google.common.base.Preconditions.checkArgument;
-
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
@@ -26,7 +24,7 @@ public class UInt256AsHexDeserializer extends JsonDeserializer<UInt256> {
   @Override
   public UInt256 deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
     final String hexValue = p.getValueAsString();
-    checkArgument(hexValue.startsWith("0x"), "Hex value must start with 0x");
+    QuantityChecker.check(hexValue);
     return UInt256.fromHexString(hexValue);
   }
 }
