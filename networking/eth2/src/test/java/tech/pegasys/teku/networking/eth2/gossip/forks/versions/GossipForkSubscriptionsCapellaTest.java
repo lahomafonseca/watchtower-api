@@ -41,11 +41,10 @@ import tech.pegasys.teku.spec.util.DataStructureUtil;
 import tech.pegasys.teku.storage.client.MemoryOnlyRecentChainData;
 import tech.pegasys.teku.storage.client.RecentChainData;
 
-@SuppressWarnings({"unchecked", "rawtypes"})
 class GossipForkSubscriptionsCapellaTest {
 
   private final Spec spec = TestSpecFactory.createMinimalCapella();
-  final Fork fork = spec.getForkSchedule().getFork(UInt64.ZERO);
+  private final Fork fork = spec.getForkSchedule().getFork(UInt64.ZERO);
   private final DataStructureUtil dataStructureUtil = new DataStructureUtil(spec);
   private final P2PConfig p2pConfig = mock(P2PConfig.class);
 
@@ -95,6 +94,7 @@ class GossipForkSubscriptionsCapellaTest {
     return new ForkInfo(fork, dataStructureUtil.randomBytes32());
   }
 
+  @SuppressWarnings({"unchecked", "rawtypes"})
   private GossipForkSubscriptionsCapella createGossipForkSubscriptionCapella() {
     final DiscoveryNetwork discoveryNetwork = mock(DiscoveryNetwork.class);
     final RecentChainData recentChainData = MemoryOnlyRecentChainData.create(spec);
