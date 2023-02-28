@@ -61,11 +61,11 @@ public class BlobsSidecarsByRangeRequestMessage
   }
 
   public UInt64 getMaxSlot() {
-    return getStartSlot().plus(getCount().minus(1));
+    return getStartSlot().plus(getCount()).minusMinZero(1);
   }
 
   @Override
-  public int getMaximumRequestChunks() {
+  public int getMaximumResponseChunks() {
     return getCount().intValue();
   }
 }
