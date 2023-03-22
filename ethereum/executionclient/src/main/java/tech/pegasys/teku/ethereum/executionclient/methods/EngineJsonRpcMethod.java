@@ -24,4 +24,8 @@ public interface EngineJsonRpcMethod<T> {
   String getVersionedName();
 
   SafeFuture<T> execute(JsonRpcRequestParams params);
+
+  default boolean isNegotiable() {
+    return getVersion() != 0;
+  }
 }
