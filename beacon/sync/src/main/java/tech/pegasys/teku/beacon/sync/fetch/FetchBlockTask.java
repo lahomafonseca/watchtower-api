@@ -13,22 +13,20 @@
 
 package tech.pegasys.teku.beacon.sync.fetch;
 
-import java.util.Optional;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.tuweni.bytes.Bytes32;
-import tech.pegasys.teku.beacon.sync.fetch.FetchBlockResult.Status;
+import tech.pegasys.teku.beacon.sync.fetch.FetchResult.Status;
 import tech.pegasys.teku.infrastructure.async.SafeFuture;
 import tech.pegasys.teku.networking.eth2.peers.Eth2Peer;
 import tech.pegasys.teku.networking.p2p.network.P2PNetwork;
+import tech.pegasys.teku.spec.datastructures.blocks.SignedBeaconBlock;
 
-public class FetchBlockTask extends AbstractFetchTask {
+public class FetchBlockTask extends AbstractFetchTask<SignedBeaconBlock> {
+
   private static final Logger LOG = LogManager.getLogger();
 
   protected final Bytes32 blockRoot;
-
-  private final AtomicInteger numberOfRuns = new AtomicInteger(0);
 
   public FetchBlockTask(final P2PNetwork<Eth2Peer> eth2Network, final Bytes32 blockRoot) {
     super(eth2Network);
@@ -39,43 +37,18 @@ public class FetchBlockTask extends AbstractFetchTask {
     return blockRoot;
   }
 
-  public int getNumberOfRetries() {
-    return Math.max(0, numberOfRuns.get() - 1);
-  }
-
-  /**
-   * Selects random {@link Eth2Peer} from the network and fetches a block by root. It also tracks
-   * the number of runs and the already queried peers.
-   */
-  public SafeFuture<FetchBlockResult> run() {
-    if (isCancelled()) {
-      return SafeFuture.completedFuture(FetchBlockResult.createFailed(Status.CANCELLED));
-    }
-
-    final Optional<Eth2Peer> maybePeer = findRandomPeer();
-
-    if (maybePeer.isEmpty()) {
-      return SafeFuture.completedFuture(FetchBlockResult.createFailed(Status.NO_AVAILABLE_PEERS));
-    }
-    final Eth2Peer peer = maybePeer.get();
-
-    numberOfRuns.incrementAndGet();
-    trackQueriedPeer(peer);
-
-    return fetchBlock(peer);
-  }
-
-  private SafeFuture<FetchBlockResult> fetchBlock(final Eth2Peer peer) {
+  @Override
+  SafeFuture<FetchResult<SignedBeaconBlock>> fetch(final Eth2Peer peer) {
     return peer.requestBlockByRoot(blockRoot)
         .thenApply(
             maybeBlock ->
                 maybeBlock
-                    .map(FetchBlockResult::createSuccessful)
-                    .orElseGet(() -> FetchBlockResult.createFailed(Status.FETCH_FAILED)))
+                    .map(FetchResult::createSuccessful)
+                    .orElseGet(() -> FetchResult.createFailed(Status.FETCH_FAILED)))
         .exceptionally(
             err -> {
               LOG.debug("Failed to fetch block by root " + blockRoot, err);
-              return FetchBlockResult.createFailed(Status.FETCH_FAILED);
+              return FetchResult.createFailed(Status.FETCH_FAILED);
             });
   }
 }
