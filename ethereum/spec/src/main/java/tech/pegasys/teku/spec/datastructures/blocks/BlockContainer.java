@@ -13,17 +13,11 @@
 
 package tech.pegasys.teku.spec.datastructures.blocks;
 
-import java.util.List;
 import java.util.Optional;
-import tech.pegasys.teku.spec.datastructures.blobs.versions.deneb.SignedBlobSidecar;
 
 public interface BlockContainer {
 
   default Optional<SignedBeaconBlock> getSignedBeaconBlock() {
-    return Optional.empty();
-  }
-
-  default Optional<List<SignedBlobSidecar>> getSignedBlobSidecars() {
     return Optional.empty();
   }
 }
