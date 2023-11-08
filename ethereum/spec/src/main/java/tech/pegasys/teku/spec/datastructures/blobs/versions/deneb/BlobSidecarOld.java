@@ -26,6 +26,7 @@ import tech.pegasys.teku.spec.datastructures.blocks.SlotAndBlockRoot;
 import tech.pegasys.teku.spec.datastructures.type.SszKZGCommitment;
 import tech.pegasys.teku.spec.datastructures.type.SszKZGProof;
 
+@Deprecated
 public class BlobSidecarOld
     extends Container8<
         BlobSidecarOld,
