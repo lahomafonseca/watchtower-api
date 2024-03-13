@@ -15,4 +15,7 @@ package tech.pegasys.teku.spec.datastructures.execution;
 
 import tech.pegasys.teku.infrastructure.bytes.Bytes4;
 
-public record ClientVersion(String code, String name, String version, Bytes4 commit) {}
+public record ClientVersion(String code, String name, String version, Bytes4 commit) {
+
+  public static final String TEKU_CLIENT_CODE = "TK";
+}
